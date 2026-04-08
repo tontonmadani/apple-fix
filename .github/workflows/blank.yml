@@ -1,0 +1,12 @@
+name: Apple_Verify
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Start VNC
+        run: |
+          brew install bore-cli
+          sudo sysadminctl -addUser oussama -fullName "Oussama" -password "Password123!" -admin
+          sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -clientopts -setvncpasswd -vncpasswd Password123! -restart -agent -privs -all
+          bore local 5900 --to bore.pub
